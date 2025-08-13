@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Customers - Shree Laxmi Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #0d47a1;
+            --primary-dark: #002171;
+            --primary-light: #5472d3;
+            --secondary-color: #ff6f00;
+            --accent-color: #00bcd4;
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
+            --background-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow-light: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-medium: 0 8px 30px rgba(0,0,0,0.12);
+            --shadow-heavy: 0 15px 35px rgba(0,0,0,0.1);
+            --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary-color) 0%, #ffab40 100%);
+            --transition-fast: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Enhanced Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition-fast);
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            transition: var(--transition-fast);
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            transition: var(--transition-fast);
+        }
+
+        .logo-text {
+            margin-left: 15px;
+            padding-left: 15px;
+            border-left: 2px solid var(--primary-color);
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            color: var(--primary-color);
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: var(--primary-color);
+            opacity: 0.8;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 25px;
+            position: relative;
+            transition: var(--transition-fast);
+            overflow: hidden;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: var(--transition-fast);
+            z-index: -1;
+            border-radius: 25px;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        nav ul li a:hover::before,
+        nav ul li a.active::before {
+            transform: scaleX(1);
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* Enhanced Page Banner */
+        .page-banner {
+            background: var(--gradient-primary);
+            color: var(--white);
+            text-align: center;
+            padding: 150px 0 100px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .page-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="bannerPattern" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 0l50 50M50 0L0 50" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23bannerPattern)"/></svg>');
+            pointer-events: none;
+        }
+
+        .page-banner h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .page-banner p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.1);
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { top: 60%; right: 10%; animation-delay: 2s; }
+        .floating-element:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 4s; }
+        .floating-element:nth-child(4) { top: 40%; right: 20%; animation-delay: 1s; }
+
+        /* Enhanced Customers Section */
+        .customers-section {
+            padding: 120px 0;
+            background: linear-gradient(135deg, var(--background-light) 0%, var(--white) 100%);
+            position: relative;
+        }
+
+        .customers-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23000" opacity="0.02"/><circle cx="75" cy="75" r="1" fill="%23000" opacity="0.02"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+
+        .customers-intro {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .customers-intro h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .customers-intro h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-secondary);
+            border-radius: 2px;
+        }
+
+        .customers-intro p {
+            font-size: 1.2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--text-dark);
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .industries h3 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--primary-color);
+            font-weight: 700;
+            position: relative;
+        }
+
+        .industries h3::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-secondary);
+            border-radius: 2px;
+        }
+
+        .industry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .industry-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-light);
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .industry-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .industry-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .industry-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .industry-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            transition: var(--transition-fast);
+            position: relative;
+            z-index: 2;
+        }
+
+        .industry-card:hover .industry-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .industry-card h4 {
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+
+        .industry-card p {
+            color: var(--text-dark);
+            opacity: 0.8;
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Enhanced Testimonials Section */
+        .testimonials {
+            padding: 120px 0;
+            background: var(--white);
+            position: relative;
+        }
+
+        .testimonials h3 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 80px;
+            color: var(--primary-color);
+            font-weight: 700;
+            position: relative;
+        }
+
+        .testimonials h3::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-secondary);
+            border-radius: 2px;
+        }
+
+        .testimonial-carousel {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-slide {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+            background: var(--background-light);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition-smooth);
+        }
+
+        .testimonial-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0.03;
+            transition: var(--transition-smooth);
+        }
+
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeInScale 0.8s ease-out;
+        }
+
+        .testimonial-slide:hover::before {
+            opacity: 0.05;
+        }
+
+        .testimonial-slide:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .testimonial-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary-color);
+            opacity: 0.3;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            font-family: serif;
+        }
+
+        .testimonial-text::after {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary-color);
+            opacity: 0.3;
+            position: absolute;
+            bottom: -40px;
+            right: -10px;
+            font-family: serif;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-company {
+            color: var(--text-dark);
+            opacity: 0.7;
+            font-size: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .testimonial-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(13, 71, 161, 0.3);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            position: relative;
+        }
+
+        .testimonial-dot::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            background: var(--primary-color);
+            border-radius: 50%;
+            transition: var(--transition-fast);
+        }
+
+        .testimonial-dot.active::before,
+        .testimonial-dot:hover::before {
+            width: 100%;
+            height: 100%;
+        }
+
+        .testimonial-dot:hover {
+            transform: scale(1.2);
+        }
+
+        /* Enhanced CTA Section */
+        .cta-section {
+            padding: 120px 0;
+            background: var(--gradient-primary);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="ctaPattern" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 0l50 50M50 0L0 50" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23ctaPattern)"/></svg>');
+            pointer-events: none;
+        }
+
+        .cta-section h3 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 30px;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gradient-secondary);
+            color: var(--white);
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition-fast);
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+            transition: var(--transition-fast);
+        }
+
+        .cta-btn:hover::before {
+            left: 100%;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        /* Enhanced Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+            color: var(--white);
+            padding: 80px 0 30px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="footerPattern" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 0l50 50M50 0L0 50" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23footerPattern)"/></svg>');
+            pointer-events: none;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-container h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .footer-links h3,
+        .footer-contact h3 {
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .footer-links a::before {
+            content: '→';
+            opacity: 0;
+            transition: var(--transition-fast);
+        }
+
+        .footer-links a:hover::before {
+            opacity: 1;
+        }
+
+        .enquiry-form {
+            margin-top: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-size: 1rem;
+            transition: var(--transition-fast);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.02);
+        }
+
+        .submit-btn {
+            background: var(--gradient-secondary);
+            color: var(--white);
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition-fast);
+            box-shadow: var(--shadow-medium);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .copyright p {
+            margin-bottom: 8px;
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-banner {
+                padding: 120px 0 80px;
+            }
+
+            .page-banner h1 {
+                font-size: 2.5rem;
+            }
+
+            .customers-intro h2,
+            .industries h3,
+            .testimonials h3 {
+                font-size: 2rem;
+            }
+
+            .industry-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .testimonial-slide {
+                padding: 40px 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            nav ul li a {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+
+            .floating-elements {
+                display: none;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--background-light);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <img src="logo.png" alt="Shree Laxmi Tools Logo">
+                <div class="logo-text">
+                    <h1>SHREE LAXMI TOOLS</h1>
+                    <p>Precision Engineering Excellence</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="customers.html" class="active">Customers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Enhanced Page Banner -->
+    <section class="page-banner">
+        <div class="floating-elements">
+            <div class="floating-element"><i class="fas fa-handshake"></i></div>
+            <div class="floating-element"><i class="fas fa-users"></i></div>
+            <div class="floating-element"><i class="fas fa-star"></i></div>
+            <div class="floating-element"><i class="fas fa-award"></i></div>
+        </div>
+        <div class="container">
+            <h1>Our Customers</h1>
+            <p>Trusted partnerships built on quality, innovation, and reliability</p>
+        </div>
+    </section>
+    
+     <!-- Customers Section -->
+    <section class="customers-section">
+        <div class="container">
+            <div class="customers-intro">
+                <h2>Serving Industries Across India</h2>
+                <p>At Shree Laxmi Tools, we've built strong relationships with leading companies across various manufacturing sectors. Our commitment to precision engineering and quality has made us a preferred partner for businesses throughout the industrial landscape.</p>
+            </div>
+            
+            <div class="industries">
+                <h3>Industries We Serve</h3>
+                <div class="industry-grid">
+                    <div class="industry-card">
+                        <div class="industry-icon">🏭</div>
+                        <h4>Automotive</h4>
+                        <p>Providing precision tools and components for automotive manufacturing and aftermarket parts.</p>
+                    </div>
+                    <div class="industry-card">
+                        <div class="industry-icon">⚙️</div>
+                        <h4>Industrial Manufacturing</h4>
+                        <p>Supporting manufacturers with specialized tooling solutions for various production processes.</p>
+                    </div>
+                    <div class="industry-card">
+                        <div class="industry-icon">🔧</div>
+                        <h4>Machine Shop</h4>
+                        <p>Supplying precision tools for machining operations and CNC applications.</p>
+                    </div>
+                    <div class="industry-card">
+                        <div class="industry-icon">🚜</div>
+                        <h4>Agricultural Equipment</h4>
+                        <p>Creating durable tools and components for agricultural machinery manufacturers.</p>
+                    </div>
+                    <div class="industry-card">
+                        <div class="industry-icon">🔌</div>
+                        <h4>Electrical Components</h4>
+                        <p>Specialized tools for electrical component manufacturing and assembly.</p>
+                    </div>
+                    <div class="industry-card">
+                        <div class="industry-icon">🏗️</div>
+                        <h4>Construction Equipment</h4>
+                        <p>Providing robust tooling solutions for construction equipment manufacturers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h3>What Our Customers Say</h3>
+            <div class="testimonial-carousel">
+                <div class="testimonial-slide active">
+                    <p class="testimonial-text">"Shree Laxmi Tools has consistently delivered high-quality precision tools that meet our exact specifications. Their attention to detail and commitment to deadlines has made them our go-to supplier for years."</p>
+                    <p class="testimonial-author">Sagar Atigre</p>
+                    <p class="testimonial-company">Anand Engineering and Company</p>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testimonial-text">"We've been working with Shree Laxmi Tools for over 5 years, and they've always provided excellent service and products. Their technical expertise has helped us improve our manufacturing processes significantly."</p>
+                    <p class="testimonial-author">Sanmitra Shendure</p>
+                    <p class="testimonial-company">S. S. Engineers</p>
+                </div>
+                <div class="testimonial-slide">
+                    <p class="testimonial-text">"When we need custom tooling solutions, Shree Laxmi Tools is our first choice. They understand our requirements perfectly and deliver quality products that enhance our productivity."</p>
+                    <p class="testimonial-author">Atul Patil</p>
+                    <p class="testimonial-company">Laxmi Techno</p>
+                </div>
+                <div class="testimonial-nav">
+                    <div class="testimonial-dot active" onclick="showTestimonial(0)"></div>
+                    <div class="testimonial-dot" onclick="showTestimonial(1)"></div>
+                    <div class="testimonial-dot" onclick="showTestimonial(2)"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h3>Partner with Shree Laxmi Tools</h3>
+            <p>Discover how our precision engineering solutions can enhance your manufacturing processes and product quality.</p>
+            <a href="contact.html" class="cta-btn">Contact Us Today</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-container">
+                <div>
+                    <h2>SHREE LAXMI TOOLS</h2>
+                    <p style="opacity: 0.8; margin-top: 5px;">Precision Engineering Excellence</p>
+                </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="customers.html">Customers</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Got an Enquiry?</h3>
+                <form class="enquiry-form">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Your Email" required>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <span>Submit</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p><i class="fas fa-phone"></i> Phone: 9850571123 | <i class="fas fa-envelope"></i> Email: shreelaxmitoolskop@gmail.com</p>
+            <p><i class="fas fa-map-marker-alt"></i> Address: Shiroli, Kolhapur-416 122, Maharashtra, India</p>
+            <p>&copy; 2025 Shree Laxmi Tools. All Rights Reserved.</p>
+        </div>
+    </footer>
+<script>
+   
+// Loading overlay functionality
+window.addEventListener('load', function() {
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    loadingOverlay.style.opacity = '0';
+    setTimeout(() => {
+        loadingOverlay.style.display = 'none';
+    }, 500);
+});
+
+// Header scroll effect
+window.addEventListener('scroll', function() {
+    const header = document.getElementById('header');
+    if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+});
+
+// Global function for testimonial navigation (called by onclick in HTML)
+function showTestimonial(index) {
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const dots = document.querySelectorAll('.testimonial-dot');
+    
+    // Remove active class from all slides and dots
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+    
+    // Add active class to selected slide and dot
+    slides[index].classList.add('active');
+    dots[index].classList.add('active');
+}
+
+// Scroll animations for fade-in elements
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, observerOptions);
+
+// Apply fade-in animation to relevant elements
+document.addEventListener('DOMContentLoaded', function() {
+    // Add fade-in class to elements that should animate
+    const animateElements = document.querySelectorAll('.customers-intro, .industry-card, .testimonials h3, .cta-section h3, .cta-section p');
+    animateElements.forEach(el => {
+        el.classList.add('fade-in');
+        observer.observe(el);
+    });
+});
+
+// Enhanced form submission
+document.addEventListener('DOMContentLoaded', function() {
+    const enquiryForm = document.querySelector('.enquiry-form');
+    if (enquiryForm) {
+        enquiryForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('.submit-btn');
+            const originalText = submitBtn.querySelector('span').textContent;
+            
+            // Show loading state
+            submitBtn.querySelector('span').textContent = 'Sending...';
+            submitBtn.style.opacity = '0.7';
+            submitBtn.style.pointerEvents = 'none';
+            
+            // Simulate form submission (replace with actual form handling)
+            setTimeout(() => {
+                submitBtn.querySelector('span').textContent = 'Sent!';
+                submitBtn.style.background = '#4caf50';
+                
+                // Reset form
+                this.reset();
+                
+                // Reset button after delay
+                setTimeout(() => {
+                    submitBtn.querySelector('span').textContent = originalText;
+                    submitBtn.style.opacity = '1';
+                    submitBtn.style.pointerEvents = 'auto';
+                    submitBtn.style.background = '';
+                }, 2000);
+            }, 1500);
+        });
+    }
+});
+
+// Smooth scrolling for internal links
+document.addEventListener('DOMContentLoaded', function() {
+    const links = document.querySelectorAll('a[href^="#"]');
+    links.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+});
+
+// Industry card hover effects enhancement
+document.addEventListener('DOMContentLoaded', function() {
+    const industryCards = document.querySelectorAll('.industry-card');
+    
+    industryCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            // Add subtle animation to other cards
+            industryCards.forEach(otherCard => {
+                if (otherCard !== card) {
+                    otherCard.style.opacity = '0.7';
+                    otherCard.style.transform = 'scale(0.98)';
+                }
+            });
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            // Reset all cards
+            industryCards.forEach(otherCard => {
+                otherCard.style.opacity = '1';
+                otherCard.style.transform = 'scale(1)';
+            });
+        });
+    });
+});
+
+// Parallax effect for floating elements
+document.addEventListener('DOMContentLoaded', function() {
+    const floatingElements = document.querySelectorAll('.floating-element');
+    
+    window.addEventListener('scroll', function() {
+        const scrolled = window.pageYOffset;
+        const rate = scrolled * -0.5;
+        
+        floatingElements.forEach((element, index) => {
+            const speed = 0.3 + (index * 0.1);
+            element.style.transform = `translateY(${rate * speed}px) rotate(${scrolled * 0.1}deg)`;
+        });
+    });
+});
+
+// Add click-to-copy functionality for contact information
+document.addEventListener('DOMContentLoaded', function() {
+    const contactInfo = document.querySelectorAll('.copyright p');
+    
+    contactInfo.forEach(info => {
+        if (info.textContent.includes('Phone:') || info.textContent.includes('Email:')) {
+            info.style.cursor = 'pointer';
+            info.title = 'Click to copy';
+            
+            info.addEventListener('click', function() {
+                const text = this.textContent;
+                let copyText = '';
+                
+                if (text.includes('Phone:')) {
+                    copyText = text.match(/\d+/)[0];
+                } else if (text.includes('Email:')) {
+                    copyText = text.split('Email: ')[1].split(' |')[0];
+                }
+                
+                if (copyText && navigator.clipboard) {
+                    navigator.clipboard.writeText(copyText).then(() => {
+                        // Show copy feedback
+                        const originalText = this.textContent;
+                        this.textContent = `✓ Copied: ${copyText}`;
+                        this.style.color = '#4caf50';
+                        
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                            this.style.color = '';
+                        }, 2000);
+                    });
+                }
+            });
+        }
+    });
+});
+
+// Keyboard navigation for testimonials
+document.addEventListener('keydown', function(e) {
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const currentSlide = document.querySelector('.testimonial-slide.active');
+    let currentIndex = Array.from(slides).indexOf(currentSlide);
+    
+    if (e.key === 'ArrowLeft' && currentIndex > 0) {
+        showTestimonial(currentIndex - 1);
+    } else if (e.key === 'ArrowRight' && currentIndex < slides.length - 1) {
+        showTestimonial(currentIndex + 1);
+    }
+});
+</script>
+</body>
+</html>
